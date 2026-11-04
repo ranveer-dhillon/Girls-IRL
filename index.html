@@ -694,6 +694,12 @@ footer { background: var(--cream-warm); padding: 72px 0 40px; border-top: 1px so
 .countdown-num { font-family:'Fraunces', serif; font-size:28px; line-height:1; color:var(--rose-dark); }
 .countdown-word { font-size:9px; letter-spacing:0.16em; text-transform:uppercase; color:var(--ink-soft); margin-top:6px; }
 .hero-memory-card { margin-bottom:16px; text-align:center; }
+#countdownCard { padding: 14px 22px; }
+#countdownCard .countdown-label { margin-bottom: 4px; }
+#countdownCard .countdown-title { font-size: 20px; margin-bottom: 8px; }
+#countdownCard .countdown-unit { padding: 8px 8px; }
+#countdownCard .countdown-num { font-size: 24px; }
+#countdownCard .countdown-word { margin-top: 4px; }
 .memory-main { font-family:'Fraunces', serif; font-size:42px; line-height:1; color:var(--rose-dark); }
 .memory-main span { color:var(--ink); }
 .memory-sub { margin-top:8px; color:var(--ink-soft); font-size:14px; }
@@ -820,6 +826,16 @@ footer { background: var(--cream-warm); padding: 72px 0 40px; border-top: 1px so
 </div>
 <div class="hero-aside">
 
+<div class="countdown-card" id="countdownCard" style="margin:0 0 -8px; max-width:none;">
+<div class="countdown-label">Next event</div>
+<div class="countdown-title">GirlsIRL Invest in Yourself: Workout</div>
+<div class="countdown-grid">
+<div class="countdown-unit"><div class="countdown-num" id="cd-days">0</div><div class="countdown-word">Days</div></div>
+<div class="countdown-unit"><div class="countdown-num" id="cd-hours">0</div><div class="countdown-word">Hours</div></div>
+<div class="countdown-unit"><div class="countdown-num" id="cd-mins">0</div><div class="countdown-word">Mins</div></div>
+<div class="countdown-unit"><div class="countdown-num" id="cd-secs">0</div><div class="countdown-word">Secs</div></div>
+</div>
+</div>
 <div class="hero-archive-card">
   <div class="archive-eyebrow">The Archive</div>
   <h2>Six events. <em>Countless memories.</em></h2>
@@ -1322,7 +1338,27 @@ if (mailingListForm) {
 
 
 <script>
-// Countdown removed from the homepage.
+// Countdown to Saturday, November 28, 2026, 3:00 PM EST (ends 5:30 PM EST)
+(function () {
+  var start = new Date('2026-11-28T15:00:00-05:00').getTime();
+  var end = new Date('2026-11-28T17:30:00-05:00').getTime();
+  var card = document.getElementById('countdownCard');
+  if (!card) return;
+  var ids = { d: 'cd-days', h: 'cd-hours', m: 'cd-mins', s: 'cd-secs' };
+  function set(id, v) { document.getElementById(id).textContent = String(v).padStart(2, '0'); }
+  function tick() {
+    var now = Date.now();
+    if (now >= end) { card.style.display = 'none'; return; }
+    var diff = Math.max(0, start - now);
+    set(ids.d, Math.floor(diff / 86400000));
+    set(ids.h, Math.floor(diff / 3600000) % 24);
+    set(ids.m, Math.floor(diff / 60000) % 60);
+    set(ids.s, Math.floor(diff / 1000) % 60);
+    if (now >= start) card.querySelector('.countdown-label').textContent = 'Happening now';
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
 </script>
 
 </body>
