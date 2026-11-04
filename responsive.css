@@ -1,5 +1,5 @@
 /* ==============================================
-   GIRLS IRL — RESPONSIVE CSS
+   GIRLS IRL, RESPONSIVE CSS
    Fixes for iPhone + all screen sizes
    ============================================== */
 
@@ -132,7 +132,7 @@ img {
 }
 
 /* ============================================
-   MOBILE (≤ 860px)  — Augments existing rules
+   MOBILE (≤ 860px) , Augments existing rules
    ============================================ */
 @media (max-width: 860px) {
   /* Nav: show hamburger, keep ticket button visible */
@@ -333,4 +333,29 @@ img {
   .moments-grid { grid-template-columns: repeat(3, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
+}
+/* ============================================
+   SHIMMER on pink Buy Tickets nav button
+   ============================================ */
+.nav-ticket-btn,
+.homepage-ticket-btn {
+  position: relative;
+  overflow: hidden;
+}
+.nav-ticket-btn::after,
+.homepage-ticket-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255,255,255,0.55), transparent);
+  transform: skewX(-20deg);
+  animation: navTicketShimmer 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes navTicketShimmer {
+  0% { left: -60%; }
+  60%, 100% { left: 130%; }
 }
