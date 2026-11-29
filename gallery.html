@@ -626,7 +626,6 @@ footer { background: var(--cream-warm); padding: 72px 0 40px; border-top: 1px so
 <li><a href="community.html">Community</a></li>
 <li><a href="get-involved.html">Sponsor</a></li>
 </ul>
-<a class="nav-pill nav-ticket-btn" href="tickets.html">Buy Tickets</a>
 </div>
 
 <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
@@ -783,13 +782,6 @@ revs.forEach(r => obs.observe(r));
       drawer.appendChild(clone);
     });
   }
-  // Add ticket button
-  var ticketLink = document.createElement('a');
-  ticketLink.href = 'tickets.html';
-  ticketLink.textContent = 'Buy Tickets';
-  ticketLink.className = 'nav-mobile-ticket';
-  drawer.appendChild(ticketLink);
-
   btn.addEventListener('click', function() {
     var isOpen = drawer.classList.toggle('open');
     btn.classList.toggle('open', isOpen);
