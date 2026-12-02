@@ -105,7 +105,7 @@ nav {
 .hero-scroll { position: absolute; bottom: 36px; left: 48px; display: flex; align-items: center; gap: 12px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); opacity: 0; animation: up 0.8s 1.1s forwards; }
 .scroll-line { width: 1px; height: 40px; background: var(--rose); }
 @keyframes up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
-@media (max-width: 860px) { .hero .container { grid-template-columns: 1fr; padding: 0 24px; } .hero-aside { order: -1; } .hero-scroll { display: none; } }
+@media (max-width: 860px) { .hero .container { grid-template-columns: 1fr; padding: 0 24px; } .hero-aside { order: 0; margin: 0 auto; justify-self: center; } .hero-scroll { display: none; } }
 
 /* STATS MARQUEE */
 .marquee-bar { background: var(--ink); padding: 24px 0; overflow: hidden; }
