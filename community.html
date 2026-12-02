@@ -818,13 +818,111 @@ if (mailingListForm) {
         body: JSON.stringify(data)
       });
 
-      mailingListMessage.textContent = "Thank you, you're on the list!";
+      mailingListMessage.textContent = "Thank you, you're on the list!"; if (window.girlsIRLCelebrate) girlsIRLCelebrate("Thank you, you're on the list!", "Watch your inbox for Girls IRL updates.");
       mailingListForm.reset();
     } catch (error) {
       mailingListMessage.textContent = "Something went wrong. Please try again.";
     }
   });
 }
+</script>
+<!-- SIGNUP CELEBRATION (popup + confetti) -->
+<style>
+@media (max-width: 700px) {
+  .join-form { flex-direction: column !important; gap: 10px !important; }
+  .join-form input, .join-form button { flex: 0 0 auto !important; width: 100% !important; height: auto !important; min-height: 0 !important; padding: 13px 20px !important; font-size: 14px !important; }
+}
+.gi-celebrate { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(26,17,24,0.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.gi-celebrate.show { opacity: 1; pointer-events: auto; }
+.gi-celebrate-card { position: relative; background: #FDF8F5; border: 1px solid rgba(212,132,156,0.35); border-radius: 28px; padding: 38px 34px 30px; max-width: 380px; width: 100%; text-align: center; box-shadow: 0 30px 70px rgba(184,99,128,0.28); transform: translateY(18px) scale(.94); transition: transform .45s cubic-bezier(.2,1.3,.4,1); }
+.gi-celebrate.show .gi-celebrate-card { transform: translateY(0) scale(1); }
+.gi-celebrate-eyebrow { font-family: 'Instrument Sans', sans-serif; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #B86380; font-weight: 600; margin-bottom: 12px; }
+.gi-celebrate-title { font-family: 'Fraunces', serif; font-weight: 300; font-size: 30px; line-height: 1.15; color: #1A1118; margin: 0 0 10px; }
+.gi-celebrate-title em { color: #B86380; font-style: italic; }
+.gi-celebrate-sub { font-family: 'Instrument Sans', sans-serif; font-size: 14px; color: rgba(26,17,24,0.6); line-height: 1.55; margin: 0 0 22px; }
+.gi-celebrate-btn { background: #ff2f9f; color: #fff; border: none; border-radius: 100px; padding: 12px 30px; font-family: 'Instrument Sans', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .06em; cursor: pointer; transition: background .2s, transform .2s; }
+.gi-celebrate-btn:hover { background: #ea1f8f; transform: translateY(-1px); }
+#gi-confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 100000; pointer-events: none; }
+</style>
+<script>
+(function () {
+  var COLORS = ['#ff2f9f', '#D4849C', '#F7E1E6', '#EDBED0', '#B86380', '#6B2D4E', '#ffffff'];
+  var overlay, timer, raf;
+
+  function build() {
+    if (overlay) return;
+    overlay = document.createElement('div');
+    overlay.className = 'gi-celebrate';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-live', 'polite');
+    overlay.innerHTML = '<div class="gi-celebrate-card"><div class="gi-celebrate-eyebrow">Girls IRL</div><h3 class="gi-celebrate-title"></h3><p class="gi-celebrate-sub"></p><button type="button" class="gi-celebrate-btn">Yay!</button></div>';
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay || e.target.className === 'gi-celebrate-btn') hide(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+  }
+
+  function hide() {
+    if (!overlay) return;
+    overlay.classList.remove('show');
+    clearTimeout(timer);
+  }
+
+  function confetti() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var old = document.getElementById('gi-confetti');
+    if (old) old.remove();
+    cancelAnimationFrame(raf);
+    var c = document.createElement('canvas');
+    c.id = 'gi-confetti';
+    document.body.appendChild(c);
+    var ctx = c.getContext('2d');
+    var dpr = window.devicePixelRatio || 1;
+    var w = c.width = window.innerWidth * dpr;
+    var h = c.height = window.innerHeight * dpr;
+    var bits = [];
+    for (var i = 0; i < 150; i++) {
+      var fromLeft = i % 2 === 0;
+      var angle = (fromLeft ? -Math.PI / 3 : -2 * Math.PI / 3) + (Math.random() - 0.5) * 0.9;
+      var speed = (9 + Math.random() * 10) * dpr;
+      bits.push({
+        x: (fromLeft ? 0.15 : 0.85) * w, y: h * 0.7,
+        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        size: (6 + Math.random() * 7) * dpr, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.35,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)], round: Math.random() < 0.3, life: 0
+      });
+    }
+    var start = performance.now();
+    (function frame(now) {
+      ctx.clearRect(0, 0, w, h);
+      var alive = false;
+      bits.forEach(function (b) {
+        b.vy += 0.38 * dpr; b.vx *= 0.99; b.x += b.vx; b.y += b.vy; b.rot += b.vr;
+        if (b.y < h + 40) alive = true;
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.rot);
+        ctx.fillStyle = b.color;
+        ctx.globalAlpha = Math.max(0, 1 - (now - start) / 4200);
+        if (b.round) { ctx.beginPath(); ctx.arc(0, 0, b.size / 2, 0, 6.3); ctx.fill(); }
+        else ctx.fillRect(-b.size / 2, -b.size / 4, b.size, b.size / 2);
+        ctx.restore();
+      });
+      if (alive && now - start < 4200) raf = requestAnimationFrame(frame);
+      else c.remove();
+    })(start);
+  }
+
+  window.girlsIRLCelebrate = function (title, sub) {
+    build();
+    overlay.querySelector('.gi-celebrate-title').textContent = title || "You're on the list!";
+    overlay.querySelector('.gi-celebrate-sub').textContent = sub || '';
+    overlay.querySelector('.gi-celebrate-sub').style.display = sub ? '' : 'none';
+    overlay.classList.add('show');
+    confetti();
+    clearTimeout(timer);
+    timer = setTimeout(hide, 4500);
+  };
+})();
 </script>
 </body>
 </html>
